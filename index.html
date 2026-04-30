@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geometizer App</title>
+    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📐</text></svg>"/>
+</head>
+
+<body>
+
+    <div id="calculator-box">
+        <h1>Geometizer App</h1>
+        <h3>"This program calculated and displays the circumference and area of a circle" using Radius applying the
+            formulas: C = 2πr and A = πr² with π approximated to 3.14."</h3>
+        <h2>Radius of the circle:</h2>
+        <input type="number" id="radiInput" placeholder="Enter radius of the circle" />
+        <select id="unitSelect">
+            <option selected disabled>Select unit (cm / m)</option>
+            <option value="cm">cm</option>
+            <option value="m">m</option>
+        </select>
+        <button onclick="calculate()" id="calculateButton">Calculate</button>
+        <p class="result-box" id="result-box"></p>
+    </div>
+
+
+    <script src="app.js?v=6"></script>
+</body>
+
+</html>

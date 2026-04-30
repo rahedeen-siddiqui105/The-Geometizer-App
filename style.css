@@ -1,0 +1,265 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #000000;
+  --panel: #303030;
+  --text: #e5e7eb;
+  --border: rgba(255, 255, 255, 0.14);
+  --border-2: rgba(255, 255, 255, 0.12);
+  --accent: #60a5fa;
+  --shadow: 0 18px 60px rgba(0, 0, 0, 0.65);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family:
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    Arial,
+    sans-serif;
+  background:
+    radial-gradient(
+      1200px 800px at 20% 10%,
+      rgba(96, 165, 250, 0.18),
+      transparent 55%
+    ),
+    radial-gradient(
+      900px 700px at 80% 30%,
+      rgba(167, 139, 250, 0.14),
+      transparent 55%
+    ),
+    var(--bg);
+  color: var(--text);
+  padding: clamp(14px, 3vw, 28px);
+  overflow-x: hidden;
+  overflow-y: hidden;
+}
+
+#calculator-box {
+  width: min(420px, 92vw, 92vh);
+  aspect-ratio: 1 / 1;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.12)),
+    var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  padding: clamp(18px, 4.5vw, 34px);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  overflow: hidden;
+  text-align: center;
+  position: relative;
+}
+
+@media (min-width: 901px) {
+  #calculator-box {
+    width: min(640px, 68vw, 92vh);
+    aspect-ratio: 1 / 1;
+    padding: clamp(30px, 2.4vw, 58px);
+    gap: 8px;
+  }
+
+  #calculator-box > * {
+    max-width: 520px;
+  }
+
+  .result-box {
+    font-size: 14px;
+    min-height: 62px;
+  }
+}
+
+#calculator-box::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background:
+    radial-gradient(
+      600px 300px at 30% 20%,
+      rgba(96, 165, 250, 0.22),
+      transparent 60%
+    ),
+    radial-gradient(
+      500px 260px at 70% 70%,
+      rgba(167, 139, 250, 0.18),
+      transparent 60%
+    );
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+#calculator-box > * {
+  max-width: 340px;
+  width: min(340px, 100%);
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+  z-index: 1;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: clamp(18px, 3.2vw, 26px);
+  letter-spacing: -0.2px;
+}
+
+h2 {
+  margin: 12px 0 8px;
+  font-size: clamp(16px, 2.4vw, 20px);
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  color: var(--text);
+}
+
+h3 {
+  margin: 0 0 18px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: rgba(203, 213, 225, 0.9);
+  font-size: clamp(12px, 1.7vw, 14px);
+  overflow-wrap: anywhere;
+}
+
+input[type="number"] {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  outline: none;
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--text);
+  font-size: 16px;
+  transition:
+    border-color 180ms ease,
+    background 180ms ease,
+    transform 180ms ease;
+}
+
+select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  outline: none;
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--text);
+  font-size: 16px;
+  transition:
+    border-color 180ms ease,
+    background 180ms ease,
+    transform 180ms ease;
+  appearance: none;
+}
+
+input[type="number"]::placeholder {
+  color: rgba(229, 231, 235, 0.6);
+}
+
+input[type="number"]:focus {
+  border-color: rgba(96, 165, 250, 0.9);
+  background: rgba(0, 0, 0, 0.32);
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.15);
+}
+
+select:focus {
+  border-color: rgba(96, 165, 250, 0.9);
+  background: rgba(0, 0, 0, 0.32);
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.15);
+}
+
+button {
+  margin-top: 8px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 650;
+  color: #0b1220;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0)),
+    var(--accent);
+  cursor: pointer;
+  transition:
+    transform 140ms ease,
+    filter 140ms ease;
+}
+
+button:hover {
+  filter: brightness(1.06) saturate(1.02);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+.result-box {
+  margin-top: 8px;
+  padding: 12px 12px;
+  border-radius: 14px;
+  background: rgba(96, 165, 250, 0.1);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  min-height: 54px;
+  line-height: 1.45;
+  font-size: 13px;
+  font-weight: 600;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  opacity: 0;
+  transform: translateY(10px) scale(0.98);
+  transition:
+    opacity 220ms ease,
+    transform 220ms ease,
+    background 180ms ease,
+    border-color 180ms ease;
+}
+
+.result-box.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@media (max-width: 430px) {
+  body {
+    padding: 14px;
+    overflow-y: auto;
+  }
+
+  #calculator-box {
+    aspect-ratio: auto;
+    border-radius: 22px;
+    width: min(520px, 100%);
+    padding: 18px;
+    text-align: left;
+  }
+
+  #calculator-box > * {
+    max-width: none;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
